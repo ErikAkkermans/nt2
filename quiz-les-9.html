@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Les 9: filmpje 3.3 Eten en drinken</title>
+<style>
+  :root { --groen:#1F5C57; --licht:#EAF3F1; --oranje:#E4572E; --goed:#2E8B57; --fout:#C0392B; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; background:#fff; color:#22313F; }
+  header { background:var(--groen); color:#fff; padding:14px 18px; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:4px 0 0; font-size:15px; color:#CFE6E2; }
+  main { max-width:640px; margin:0 auto; padding:18px; }
+  .teller { font-size:16px; color:#6B7780; margin-bottom:8px; }
+  .vraag { font-size:28px; font-weight:700; line-height:1.25; margin:6px 0 18px; }
+  button.antw { display:block; width:100%; text-align:left; font-size:24px; padding:16px 18px; margin:0 0 12px;
+    background:var(--licht); border:3px solid var(--groen); border-radius:12px; color:#22313F; cursor:pointer; font-family:inherit; }
+  button.antw:disabled { cursor:default; }
+  button.antw.goed { background:#D8F0E2; border-color:var(--goed); }
+  button.antw.fout { background:#F8DAD6; border-color:var(--fout); }
+  .letter { display:inline-block; width:34px; font-weight:700; color:var(--groen); }
+  .terug { font-size:22px; font-weight:700; min-height:32px; margin:6px 0 10px; }
+  .terug.goed { color:var(--goed); } .terug.fout { color:var(--fout); }
+  button.volgende { font-size:24px; font-weight:700; background:var(--oranje); color:#fff; border:0; border-radius:12px; padding:14px 26px; cursor:pointer; font-family:inherit; }
+  .score { font-size:56px; font-weight:700; color:var(--groen); text-align:center; margin:24px 0 8px; }
+  .eind { text-align:center; font-size:26px; }
+  .bar { height:10px; background:var(--licht); border-radius:6px; overflow:hidden; margin-bottom:14px; }
+  .bar > div { height:100%; background:var(--oranje); width:0; transition:width .3s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quiz: het filmpje</h1>
+  <p>Eten en drinken · Praat je mee? 3.3**</p>
+</header>
+<main id="app"></main>
+<script>
+var VRAGEN = [
+  { v: "Wat eet Anna als ontbijt?",
+    a: ["een broodje ei", "een broodje kaas", "een broodje ham", "een broodje worst"], g: 0 },
+  { v: "Doet Anna zout op het ei?",
+    a: ["Ja, veel zout.", "Nee, geen zout.", "Ja, een beetje zout.", "Ja, en ook suiker."], g: 1 },
+  { v: "Wat is op?",
+    a: ["de peper", "het brood", "de kaas", "het zout"], g: 3 },
+  { v: "Waar gaat Isabel vandaag naartoe?",
+    a: ["naar school", "naar de supermarkt", "naar de bakker", "naar huis"], g: 1 },
+  { v: "Waarom moet Isabel zout kopen?",
+    a: ["Ze vindt zout lekker.", "Anna is ziek.", "Het zout is op.", "Het is te veel."], g: 2 },
+  { v: "Wat vraagt Anna aan Isabel?",
+    a: ["Wil je een ei kopen?", "Wil je thee drinken?", "Wil je het mes pakken?", "Wil je zout en peper pakken?"], g: 3 }
+];
+var i = 0, punten = 0, beantwoord = false;
+var app = document.getElementById('app');
+function tekenVraag() {
+  beantwoord = false;
+  var q = VRAGEN[i], L = ['A','B','C','D'];
+  var h = '<div class="teller">Vraag ' + (i+1) + ' van ' + VRAGEN.length + '</div>' +
+          '<div class="bar"><div style="width:' + (i/VRAGEN.length*100) + '%"></div></div>' +
+          '<div class="vraag">' + q.v + '</div>';
+  for (var k = 0; k < q.a.length; k++)
+    h += '<button class="antw" data-k="' + k + '"><span class="letter">' + L[k] + '</span>' + q.a[k] + '</button>';
+  h += '<div class="terug" id="terug"></div><div id="knop"></div>';
+  app.innerHTML = h;
+  var knoppen = app.querySelectorAll('button.antw');
+  for (var j = 0; j < knoppen.length; j++) knoppen[j].addEventListener('click', kies);
+}
+function kies(e) {
+  if (beantwoord) return;
+  beantwoord = true;
+  var k = parseInt(e.currentTarget.getAttribute('data-k'), 10), q = VRAGEN[i];
+  var knoppen = app.querySelectorAll('button.antw');
+  for (var j = 0; j < knoppen.length; j++) { knoppen[j].disabled = true; if (j === q.g) knoppen[j].classList.add('goed'); }
+  var t = document.getElementById('terug');
+  if (k === q.g) { punten++; t.textContent = 'Goed!'; t.className = 'terug goed'; }
+  else { knoppen[k].classList.add('fout'); t.textContent = 'Nee. Het goede antwoord is groen.'; t.className = 'terug fout'; }
+  document.getElementById('knop').innerHTML = '<button class="volgende" id="vg">' + (i === VRAGEN.length-1 ? 'Klaar' : 'Volgende') + '</button>';
+  document.getElementById('vg').addEventListener('click', function(){ i++; if (i < VRAGEN.length) tekenVraag(); else eind(); });
+}
+function eind() {
+  app.innerHTML = '<div class="eind"><div class="score">' + punten + ' / ' + VRAGEN.length + '</div>' +
+    '<p>' + (punten >= 5 ? 'Heel goed!' : punten >= 3 ? 'Goed gedaan!' : 'Kijk nog een keer naar het filmpje.') + '</p>' +
+    '<button class="volgende" id="opnieuw">Opnieuw</button></div>';
+  document.getElementById('opnieuw').addEventListener('click', function(){ i = 0; punten = 0; tekenVraag(); });
+}
+tekenVraag();
+</script>
+</body>
+</html>
