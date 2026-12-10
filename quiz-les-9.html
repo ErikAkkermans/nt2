@@ -37,18 +37,18 @@
 <main id="app"></main>
 <script>
 var VRAGEN = [
-  { v: "Wat eet Anna als ontbijt?",
-    a: ["een broodje ei", "een broodje kaas", "een broodje ham", "een broodje worst"], g: 0 },
-  { v: "Doet Anna zout op het ei?",
-    a: ["Ja, veel zout.", "Nee, geen zout.", "Ja, een beetje zout.", "Ja, en ook suiker."], g: 1 },
+  { v: "Wat eet Anna?",
+    a: ["een broodje kaas", "een broodje ei", "soep", "rijst"], g: 1 },
+  { v: "Wat pakt Isabel voor Anna?",
+    a: ["melk en suiker", "mes en vork", "zout en peper", "brood en boter"], g: 2 },
   { v: "Wat is op?",
-    a: ["de peper", "het brood", "de kaas", "het zout"], g: 3 },
-  { v: "Waar gaat Isabel vandaag naartoe?",
-    a: ["naar school", "naar de supermarkt", "naar de bakker", "naar huis"], g: 1 },
-  { v: "Waarom moet Isabel zout kopen?",
-    a: ["Ze vindt zout lekker.", "Anna is ziek.", "Het zout is op.", "Het is te veel."], g: 2 },
-  { v: "Wat vraagt Anna aan Isabel?",
-    a: ["Wil je een ei kopen?", "Wil je thee drinken?", "Wil je het mes pakken?", "Wil je zout en peper pakken?"], g: 3 }
+    a: ["het zout", "de peper", "het brood", "het ei"], g: 0 },
+  { v: "Doet Anna zout op het ei?",
+    a: ["Ja, veel zout.", "Ja, een beetje.", "Nee, ze doet suiker op het ei.", "Nee, het zout is op."], g: 3 },
+  { v: "Waar gaat Isabel naartoe?",
+    a: ["naar de bakker", "naar de markt", "naar de supermarkt", "naar school"], g: 2 },
+  { v: "Wat gaat Isabel kopen?",
+    a: ["zout", "brood", "melk", "kaas"], g: 0 }
 ];
 var i = 0, punten = 0, beantwoord = false;
 var app = document.getElementById('app');
