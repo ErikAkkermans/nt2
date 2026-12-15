@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobbelsteen</title>
+<style>
+  :root { --groen:#1F5C57; --licht:#EAF3F1; --oranje:#E4572E; }
+  * { box-sizing: border-box; }
+  html, body { height:100%; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; background:#fff; color:#22313F;
+    display:flex; flex-direction:column; }
+  header { background:var(--groen); color:#fff; padding:14px 18px; }
+  header h1 { margin:0; font-size:24px; }
+  main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:18px; }
+  .steen { width:min(62vw, 300px); height:min(62vw, 300px); background:#fff; border:6px solid #22313F;
+    border-radius:18%; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+    padding:12%; box-shadow:0 6px 0 #c9d6d3; }
+  .steen.rol { animation: schud .12s linear infinite; }
+  @keyframes schud { 0%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} 100%{transform:rotate(-6deg)} }
+  .stip { width:70%; height:70%; margin:auto; border-radius:50%; background:#22313F; visibility:hidden; }
+  .stip.aan { visibility:visible; }
+  button { font-size:34px; font-weight:700; background:var(--oranje); color:#fff; border:0; border-radius:16px;
+    padding:18px 56px; cursor:pointer; font-family:inherit; min-width:220px; }
+  button:disabled { opacity:.6; }
+  .getal { font-size:28px; font-weight:700; color:var(--groen); min-height:34px; }
+</style>
+</head>
+<body>
+<header><h1>Dobbelsteen</h1></header>
+<main>
+  <div class="steen" id="steen" aria-live="polite" aria-label="dobbelsteen"></div>
+  <div class="getal" id="getal"></div>
+  <button id="gooi" type="button">Gooi</button>
+</main>
+<script>
+// Stip-posities in een raster van 3 x 3 (0 t/m 8).
+var STIPPEN = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
+var steen = document.getElementById('steen');
+var getal = document.getElementById('getal');
+var knop = document.getElementById('gooi');
+for (var i = 0; i < 9; i++) { var s = document.createElement('div'); s.className = 'stip'; steen.appendChild(s); }
+function toon(n) {
+  var aan = STIPPEN[n];
+  for (var i = 0; i < 9; i++) steen.children[i].classList.toggle('aan', aan.indexOf(i) >= 0);
+}
+function worp() {
+  if (window.crypto && crypto.getRandomValues) {
+    var a = new Uint8Array(1);
+    do { crypto.getRandomValues(a); } while (a[0] >= 252);
+    return (a[0] % 6) + 1;
+  }
+  return Math.floor(Math.random() * 6) + 1;
+}
+toon(1);
+knop.addEventListener('click', function () {
+  knop.disabled = true; getal.textContent = ''; steen.classList.add('rol');
+  var t = 0, stappen = 10;
+  var klok = setInterval(function () {
+    toon(Math.floor(Math.random() * 6) + 1);
+    t++;
+    if (t >= stappen) {
+      clearInterval(klok);
+      var n = worp();
+      toon(n); steen.classList.remove('rol');
+      getal.textContent = n;
+      steen.setAttribute('aria-label', 'dobbelsteen: ' + n);
+      knop.disabled = false;
+    }
+  }, 70);
+});
+</script>
+</body>
+</html>
